@@ -7,6 +7,7 @@ import { isSegmentBlockedByEddies, updateEddies } from './eddies.js';
 import { updateParticles, spawnChartParticles } from './particles.js';
 import { getNodePairs, isNodeAligned, rotateNode } from './sextant.js';
 import { isSegmentBlockedByShoals, updateShoals } from './shoals.js';
+import { playCleanPassSound } from './sound.js';
 
 export function evaluateSightlines(state) {
   const pairs = getNodePairs(state.nodes);
@@ -48,6 +49,7 @@ export function chartCleanPass(state) {
   state.flashText = `Clean Pass! +${timeBonus.toFixed(1)}s (Combo x${state.combo})`;
   state.flashColor = '#5ef2c6';
   state.flashTimer = 1.6;
+  playCleanPassSound(state.combo);
 
   for (const node of state.nodes) {
     spawnChartParticles(state.particles, node.x, node.y, '#5ef2c6', 12);
