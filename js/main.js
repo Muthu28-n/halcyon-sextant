@@ -7,17 +7,19 @@ const canvas = document.getElementById('game-canvas');
 const ctx = canvas.getContext('2d');
 const btnRestart = document.getElementById('btn-restart');
 const btnHelp = document.getElementById('btn-help');
-const btnLv1 = document.getElementById('btn-lv1');
-const btnLv2 = document.getElementById('btn-lv2');
+const levelSelect = document.getElementById('level-select');
 
 let state = createGameState(1);
 
 function restartGame() {
   state = createGameState(1);
+  levelSelect.value = '1';
 }
 
 function nextLevel() {
-  state = createGameState(2, state.score, state.maxCombo);
+  const next = state.level + 1;
+  state = createGameState(next, state.score, state.maxCombo);
+  levelSelect.value = String(next);
 }
 
 const applyContinuousInput = setupInput(
@@ -36,12 +38,10 @@ btnHelp.addEventListener('click', () => {
   state.showHelp = !state.showHelp;
 });
 
-btnLv1.addEventListener('click', () => {
-  state = createGameState(1);
-});
-
-btnLv2.addEventListener('click', () => {
-  state = createGameState(2);
+levelSelect.addEventListener('change', () => {
+  const chosen = parseInt(levelSelect.value, 10) || 1;
+  state = createGameState(chosen);
+  canvas.focus();
 });
 
 let lastTime = performance.now();
