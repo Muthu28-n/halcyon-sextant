@@ -14,3 +14,5 @@
 - `js/main.js`: `requestAnimationFrame` loop and UI button wiring.
 
 - Modularized state & rendering pass #5.
+
+- Modularized state & rendering pass #11.
