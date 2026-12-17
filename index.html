@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1688: Halcyon Sextant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <header id="top-bar">
+      <div class="brand">
+        <span class="badge">G1688</span>
+        <h1>Halcyon Sextant</h1>
+      </div>
+      <div class="quick-actions">
+        <button id="btn-help" type="button">How to Play</button>
+        <button id="btn-restart" type="button">Restart (R)</button>
+      </div>
+    </header>
+
+    <main id="canvas-wrap">
+      <canvas id="game-canvas" width="960" height="600"></canvas>
+    </main>
+
+    <footer id="controls-bar">
+      <span><strong>Aim Mirror:</strong> Drag handle or <code>A/D</code> / <code>←/→</code></span>
+      <span><strong>Select Node:</strong> Click or <code>1/2/3</code> / <code>Tab</code></span>
+      <span><strong>Move Node (Lv2):</strong> Drag center or <code>W/S/Q/E</code></span>
+      <span><strong>Chart Lane:</strong> Hold aligned or <code>Space</code></span>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
