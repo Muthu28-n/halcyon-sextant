@@ -1,9 +1,9 @@
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from './constants.js';
 import { distance, segmentIntersectsCircle } from './math.js';
 
-export function createEddies(enabled) {
-  if (!enabled) return [];
-  return [
+export function createEddies(eddyCount = 0) {
+  if (!eddyCount) return [];
+  const presets = [
     {
       x: 340,
       y: 250,
@@ -22,7 +22,17 @@ export function createEddies(enabled) {
       spin: Math.PI,
       pullStrength: 1.05,
     },
+    {
+      x: CANVAS_WIDTH / 2,
+      y: 200,
+      vx: 44,
+      vy: -32,
+      radius: 40,
+      spin: 1.2,
+      pullStrength: 1.15,
+    },
   ];
+  return presets.slice(0, eddyCount);
 }
 
 export function updateEddies(eddies, nodes, dt) {
