@@ -7,6 +7,8 @@ const canvas = document.getElementById('game-canvas');
 const ctx = canvas.getContext('2d');
 const btnRestart = document.getElementById('btn-restart');
 const btnHelp = document.getElementById('btn-help');
+const btnLv1 = document.getElementById('btn-lv1');
+const btnLv2 = document.getElementById('btn-lv2');
 
 let state = createGameState(1);
 
@@ -32,6 +34,14 @@ btnRestart.addEventListener('click', () => {
 
 btnHelp.addEventListener('click', () => {
   state.showHelp = !state.showHelp;
+});
+
+btnLv1.addEventListener('click', () => {
+  state = createGameState(1);
+});
+
+btnLv2.addEventListener('click', () => {
+  state = createGameState(2);
 });
 
 let lastTime = performance.now();
