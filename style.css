@@ -59,7 +59,8 @@ body {
   gap: 8px;
 }
 
-button {
+button,
+select {
   background: #134a63;
   color: #e6f4f1;
   border: 1px solid rgba(114, 214, 209, 0.35);
@@ -71,7 +72,8 @@ button {
   transition: background 0.15s ease, transform 0.1s ease;
 }
 
-button:hover {
+button:hover,
+select:hover {
   background: #1b6585;
 }
 
