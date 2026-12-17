@@ -75,6 +75,15 @@ function drawTidepoolBackground(ctx, timeSec) {
   ctx.strokeStyle = COLORS.coveRockEdge;
   ctx.lineWidth = 16;
   ctx.strokeRect(8, 8, CANVAS_WIDTH - 16, CANVAS_HEIGHT - 16);
+
+  // Subtle compass rose watermark in center
+  ctx.translate(CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 + 10);
+  ctx.strokeStyle = 'rgba(126, 242, 232, 0.08)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(-45, 0); ctx.lineTo(45, 0);
+  ctx.moveTo(0, -45); ctx.lineTo(0, 45);
+  ctx.stroke();
   ctx.restore();
 }
 
