@@ -14,3 +14,5 @@ A 2D HTML5 Canvas resource-management game set in sheltered cove tidepools.
 - **Keyboard**: `1/2/3` or `Tab` to select node, `A/D` or `Left/Right` to rotate, `W/S/Q/E` or `Arrows` to move (Level 2), `Space` to chart lane, `R` to restart.
 
 - Polished gameplay balance and HUD clarity.
+
+- Verified 60fps requestAnimationFrame loop.
