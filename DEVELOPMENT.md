@@ -12,3 +12,5 @@
 - `js/input.js`: Mouse drag (aim & move) + keyboard controls.
 - `js/sound.js`: Web Audio API feedback for clean passes.
 - `js/main.js`: `requestAnimationFrame` loop and UI button wiring.
+
+- Modularized state & rendering pass #5.
