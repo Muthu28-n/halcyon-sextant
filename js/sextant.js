@@ -1,8 +1,8 @@
 import { ALIGN_TOLERANCE_RAD, CANVAS_HEIGHT, CANVAS_WIDTH } from './constants.js';
 import { angleDiff, clamp, normalizeAngle } from './math.js';
 
-export function createNodesForLevel(level) {
-  if (level === 1) {
+export function createNodesForLevel(level, nodeCount = 2) {
+  if (nodeCount === 2) {
     return [
       {
         id: 0,
@@ -22,6 +22,15 @@ export function createNodesForLevel(level) {
         radius: 22,
         handleDist: 46,
       },
+    ];
+  }
+
+  if (nodeCount === 4) {
+    return [
+      { id: 0, label: '1', x: CANVAS_WIDTH / 2, y: 155, angle: 0.5, radius: 22, handleDist: 46 },
+      { id: 1, label: '2', x: CANVAS_WIDTH - 200, y: 325, angle: 2.3, radius: 22, handleDist: 46 },
+      { id: 2, label: '3', x: CANVAS_WIDTH / 2, y: CANVAS_HEIGHT - 115, angle: -2.5, radius: 22, handleDist: 46 },
+      { id: 3, label: '4', x: 200, y: 325, angle: -0.7, radius: 22, handleDist: 46 },
     ];
   }
 
