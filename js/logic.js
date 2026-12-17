@@ -2,6 +2,7 @@ import {
   BASE_TIME_BONUS_SEC,
   COMBO_TIME_BONUS_SEC,
   HOLD_TO_CHART_SEC,
+  MAX_LEVEL,
 } from './constants.js';
 import { isSegmentBlockedByEddies, updateEddies } from './eddies.js';
 import { updateParticles, spawnChartParticles } from './particles.js';
@@ -56,7 +57,7 @@ export function chartCleanPass(state) {
   }
 
   if (state.lanesCharted >= state.targetLanes) {
-    state.status = state.level === 1 ? 'level_clear' : 'victory';
+    state.status = state.level < MAX_LEVEL ? 'level_clear' : 'victory';
     return;
   }
 
@@ -84,7 +85,7 @@ export function updateGame(state, dt) {
   }
 
   updateShoals(state.shoals, dt);
-  if (state.config.eddiesEnabled) {
+  if (state.config.eddyCount > 0) {
     updateEddies(state.eddies, state.nodes, dt);
   }
 
